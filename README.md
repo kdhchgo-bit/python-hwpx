@@ -42,6 +42,26 @@ AI 도구가 정확한 API를 배우도록 [llms.txt](https://airmang.github.io/
 | 📦 | [`python-hwpx`](https://github.com/airmang/python-hwpx) | HWPX 문서를 읽고·고치고·만드는 순수 파이썬 엔진 |
 | 🔌 | [`python-hwpx-automation`](https://github.com/airmang/python-hwpx-automation) | 저작·양식 채움 워크플로, `hwpx` CLI, 선택형 MCP 서버 |
 | 🎯 | [`hwpx-plugins`](https://github.com/airmang/hwpx-plugins) | 에이전트가 알맞은 도구를 고르도록 돕는 플러그인/스킬 번들 |
+| 🚀 | **`kdhchgo/harness`** | **A4 HTML, SVG, QBS 고밀도 보고서를 서식 깨짐 없이 HWPX로 변환하는 하네스** |
+
+---
+
+## 🚀 HTML to HWPX Converter Harness (`kdhchgo`)
+
+웹 표준 A4 HTML(보고서, 제안서, QBS 고밀도 레이아웃)을 한컴 HWPX(KS X 6101)로 서식 깨짐 및 페이지 밀림 없이 무손실 변환하는 전용 하네스입니다.
+
+### 원본 라이브러리 대비 핵심 보완점
+1. **표 행 높이 자동 슬림화**: 기본 행 높이(3,600 HWPUNIT)로 인한 페이지 팽창을 방지하고 행별 1,000~1,100 HWPUNIT으로 최적화.
+2. **SVG 무손실 래스터라이징 & 임베딩**: Headless Edge 엔진(3x DPI)을 통한 고해상도 PNG 변환 후 `BinData` 삽입.
+3. **단락 갭 압축**: 표 사이 앵커 단락 줄간격 및 여백을 0으로 압축하여 1토픽 = 1페이지 정확 일치.
+4. **Antigravity / Codex Skill 지원**: `/convert-hwpx` 명령어로 손쉽게 실행.
+
+```bash
+# CLI 변환 실행
+python src/hwpx/harness/html_to_hwpx.py --input "보고서.html" --output "보고서.hwpx"
+```
+
+---
 
 ## 시작하기
 
